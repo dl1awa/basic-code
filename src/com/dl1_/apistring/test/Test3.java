@@ -1,4 +1,4 @@
-package com.dl1_.apistring.a10test;
+package com.dl1_.apistring.test;
 
 import java.util.Scanner;
 

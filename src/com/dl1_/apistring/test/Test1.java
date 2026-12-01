@@ -1,4 +1,4 @@
-package com.dl1_.apistring.a10test;
+package com.dl1_.apistring.test;
 
 public class Test1 {
     public static void main(String[] args) {
