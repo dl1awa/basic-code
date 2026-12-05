@@ -7,6 +7,7 @@ public class User {
     private String username;
     private String password;
     private boolean state = true;
+    private int failedcount = 0;
 
     public User(String username, String password) {
         this.username = username;
@@ -166,5 +167,13 @@ public class User {
 
     public void setState(boolean state) {
         this.state = state;
+    }
+
+    public int getFailedcount() {
+        return failedcount;
+    }
+
+    public void setFailedcount(int failedcount) {
+        this.failedcount = failedcount;
     }
 }

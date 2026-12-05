@@ -7,11 +7,11 @@ import java.util.Scanner;
 
 public class Login {
     public boolean login(ArrayList<User> users, Scanner sc) {
-        System.out.println(users.get(0).getId() + ' ' + users.get(0).getUsername() + ' ' + users.get(0).getPassword() + ' ' + users.get(0).getState());
+        //System.out.println(users.get(0).getId() + ' ' + users.get(0).getUsername() + ' ' + users.get(0).getPassword() + ' ' + users.get(0).getState());
         //System.out.println(users.get(1).getId() + ' ' + users.get(1).getUsername() + ' ' + users.get(1).getPassword() + ' ' + users.get(1).getState());
         System.out.println(users.size());
 
-        int count4 = 0;//判断账号是否被锁定
+        //int count4 = 0;//判断账号是否被锁定
 
         while (true) {
 
@@ -25,6 +25,9 @@ public class Login {
             String username = sc.next();
             for (int i = 0; i < users.size(); i++) {
                 if (users.get(i).getUsername().equals(username)) {
+//                    if(userindex!= i){
+//                        count4 =0;
+//                    }
                     userindex = i;
                     break;
                 }
@@ -82,17 +85,19 @@ public class Login {
 
             if (count1 == count2 && count2 == count3 && count3 == 0) {
                 System.out.println("登录成功");
+                users.get(userindex).setFailedcount(0);
                 return true;
             } else if (count1 != 0) {
                 System.out.println("用户名尚未注册，请先注册-----");
-            } else if (count2 != 0) {
-                System.out.println("密码错误");
-                count4++;
+                return false;
             } else if (count3 != 0) {
                 System.out.println("验证码错误");
+            } else if (count2 != 0) {
+                System.out.println("密码错误");
+                users.get(userindex).setFailedcount(users.get(userindex).getFailedcount() + 1);
             }
 
-            if (count4 >= 3) {
+            if (users.get(userindex).getFailedcount() >= 3) {
                 System.out.println("账号已被锁定，请联系管理员");
                 users.get(userindex).setState(false);
                 return false;
