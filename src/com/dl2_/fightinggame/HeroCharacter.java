@@ -43,7 +43,7 @@ public class HeroCharacter extends Character {
                 if (point - hppoint >= 0 && hppoint >= 0) {
                     point = point - hppoint;
                     hero.setHp(hero.getHp() + hppoint * 10);
-                    hero.setMaxHp(hero.getHp() + hppoint * 10);
+                    hero.setMaxHp(hero.getHp());
                 } else {
                     System.out.println("分配点数不足或输入错误,请重新继续分配");
                     continue;
@@ -78,19 +78,42 @@ public class HeroCharacter extends Character {
     }
 
     public void attack1(HeroCharacter hero, EnemyCharacter enemy) {
-        System.out.println(hero.getName() + "你对" + enemy.getName() + "使用普通攻击,伤害值:" + hero.getAtk());
-        enemy.setHp(enemy.getHp() - (hero.getAtk() - enemy.getDef()));
+        if (hero.getAtk() - enemy.getDef() < 1) {
+            System.out.println(hero.getName() + "你对" + enemy.getName() + "使用普通攻击,伤害值:1");
+            enemy.setHp(enemy.getHp() - 1);
+            return;
+        } else {
+            System.out.println(hero.getName() + "你对" + enemy.getName() + "使用普通攻击,伤害值:" + (hero.getAtk() - enemy.getDef()));
+            enemy.setHp(enemy.getHp() - (hero.getAtk() - enemy.getDef()));
+        }
+        if (enemy.getHp() <= 0) {
+            System.out.println(enemy.getName() + "被" + hero.getName() + "击败");
+            enemy.setHp(0);
+        }
     }
 
     public void attack2(HeroCharacter hero, EnemyCharacter enemy) {
-        System.out.println(hero.getName() + "你对" + enemy.getName() + "使用强力一击,消耗10生命,伤害值:" + (int) (hero.getAtk() * 1.8));
-        enemy.setHp(enemy.getHp() - (int) (hero.getAtk() * 1.8 - enemy.getDef()));
-        hero.setHp(hero.getHp() - 10);
+        if (hero.getAtk() * 1.8 - enemy.getDef() < 1) {
+            System.out.println(hero.getName() + "你对" + enemy.getName() + "使用强力一击,消耗10生命,伤害值:1");
+            hero.setHp(hero.getHp() - 10);
+            enemy.setHp(enemy.getHp() - 1);
+        } else {
+            System.out.println(hero.getName() + "你对" + enemy.getName() + "使用强力一击,消耗10生命,伤害值:" + (int) (hero.getAtk() * 1.8 - enemy.getDef()));
+            hero.setHp(hero.getHp() - 10);
+            enemy.setHp(enemy.getHp() - (int) (hero.getAtk() * 1.8 - enemy.getDef()));
+        }
+        if (enemy.getHp() <= 0) {
+            System.out.println(enemy.getName() + "被" + hero.getName() + "击败");
+            enemy.setHp(0);
+        }
     }
 
     public void attack3(HeroCharacter hero, EnemyCharacter enemy, Random r) {
         System.out.println(hero.getName() + "你使用生命汲取,消耗10生命,恢复0-20生命:");
         hero.setHp(hero.getHp() - 10 + r.nextInt(21));
+        if (hero.getHp() > hero.getMaxHp()) {
+            hero.setHp(hero.getMaxHp());
+        }
     }
 
 }
