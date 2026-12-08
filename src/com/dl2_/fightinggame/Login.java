@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 
 public class Login {
-    public boolean login(ArrayList<User> users, Scanner sc) {
+    public int login(ArrayList<User> users, Scanner sc) {
         //System.out.println(users.get(0).getId() + ' ' + users.get(0).getUsername() + ' ' + users.get(0).getPassword() + ' ' + users.get(0).getState());
         //System.out.println(users.get(1).getId() + ' ' + users.get(1).getUsername() + ' ' + users.get(1).getPassword() + ' ' + users.get(1).getState());
         System.out.println(users.size());
@@ -37,7 +37,7 @@ public class Login {
                 //System.out.println("用户名尚未注册");
             } else if (users.get(userindex).getState() == false) {
                 System.out.println("账号已被锁定，请联系管理员");
-                return false;
+                return -1;
             } else {
                 //System.out.println("用户名存在");
             }
@@ -86,10 +86,10 @@ public class Login {
             if (count1 == count2 && count2 == count3 && count3 == 0) {
                 System.out.println("登录成功");
                 users.get(userindex).setFailedcount(0);
-                return true;
+                return userindex;
             } else if (count1 != 0) {
                 System.out.println("用户名尚未注册，请先注册-----");
-                return false;
+                return -1;
             } else if (count3 != 0) {
                 System.out.println("验证码错误");
             } else if (count2 != 0) {
@@ -100,7 +100,7 @@ public class Login {
             if (users.get(userindex).getFailedcount() >= 3) {
                 System.out.println("账号已被锁定，请联系管理员");
                 users.get(userindex).setState(false);
-                return false;
+                return -1;
             }
 
         }

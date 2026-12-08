@@ -7,7 +7,7 @@ public class User {
     private String username;
     private String password;
     private boolean state = true;
-    private int failedcount = 0;
+    private int failedcount = 0;//登录失败次数
 
     public User(String username, String password) {
         this.username = username;
